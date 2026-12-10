@@ -252,9 +252,16 @@ export function createGeminiClient(opts: {
 }
 
 // ใช้ใน Edge Function: อ่าน GEMINI_API_KEY และ GEMINI_MODEL จาก Supabase secrets
+// ถ้ายังไม่ได้ตั้งค่า จะคืน client ที่ล้มเหลวทุกครั้ง เพื่อให้ extractOrderInfo ใช้ regex แทน
+// แทนที่จะ throw ออกไปจนกลายเป็น error 500
 export function geminiClientFromEnv(): GeminiClient {
-  return createGeminiClient({
-    apiKey: Deno.env.get("GEMINI_API_KEY") ?? "",
-    model: Deno.env.get("GEMINI_MODEL") ?? "",
-  });
+  const apiKey = Deno.env.get("GEMINI_API_KEY") ?? "";
+  const model = Deno.env.get("GEMINI_MODEL") ?? "";
+  if (!apiKey || !model) {
+    return {
+      generateContent: () =>
+        Promise.reject(new Error("ไม่ได้ตั้งค่า GEMINI_API_KEY หรือ GEMINI_MODEL")),
+    };
+  }
+  return createGeminiClient({ apiKey, model });
 }
