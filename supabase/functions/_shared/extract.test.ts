@@ -6,6 +6,7 @@ import {
   createGeminiClient,
   extractOrderInfo,
   findPhoneCandidates,
+  geminiClientFromEnv,
   GeminiHttpError,
   type GeminiClient,
   type GeminiRequest,
@@ -300,4 +301,21 @@ Deno.test("AI ใช้งานได้และ regex เจอ 2 เบอ�
   assertEquals(r.status, "OK");
   assertEquals(r.phone, "0612345608");
   assertEquals(r.ai_unavailable, false);
+});
+
+Deno.test("ไม่ได้ตั้งค่า GEMINI_API_KEY → ไม่ throw ใช้เบอร์จาก regex และ ai_unavailable = true", async () => {
+  const prevKey = Deno.env.get("GEMINI_API_KEY");
+  const prevModel = Deno.env.get("GEMINI_MODEL");
+  Deno.env.delete("GEMINI_API_KEY");
+  Deno.env.set("GEMINI_MODEL", "any-model");
+  try {
+    const r = await extractOrderInfo(ORDER, geminiClientFromEnv());
+    assertEquals(r.phone, "0812345601");
+    assertEquals(r.ai_unavailable, true);
+  } finally {
+    if (prevKey === undefined) Deno.env.delete("GEMINI_API_KEY");
+    else Deno.env.set("GEMINI_API_KEY", prevKey);
+    if (prevModel === undefined) Deno.env.delete("GEMINI_MODEL");
+    else Deno.env.set("GEMINI_MODEL", prevModel);
+  }
 });
