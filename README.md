@@ -1,427 +1,446 @@
-# 📦 COD Risk Shield (ระบบตรวจสอบประวัติและป้องกันความเสี่ยงลูกค้า COD)
+<div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success?style=for-the-badge&logo=github)](https://3towson.github.io/low-code/)
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Target SDK](https://img.shields.io/badge/Android%20Target%20SDK-36%20(Android%2016)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
-[![Supabase](https://img.shields.io/badge/Supabase-Cloud-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![Google Gemini AI](https://img.shields.io/badge/Google%20Gemini-AI-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev)
-[![TypeScript Deno](https://img.shields.io/badge/TypeScript-Deno-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://deno.land)
-[![Tests Passing](https://img.shields.io/badge/Tests-246%20Flutter%20%7C%20160%2B%20Backend%20Passed-brightgreen?style=for-the-badge&logo=checkmarx)](docs/TEST_REPORT.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+# COD Risk Shield
 
-> **แอปพลิเคชัน Multi-platform (Web, Android, iOS, Desktop) สำหรับร้านค้าออนไลน์รายย่อย เพื่อใช้ตรวจสอบความเสี่ยงของลูกค้าปลายทางแบบเก็บเงินปลายทาง (Cash on Delivery: COD) แจ้งเตือนประวัติการปฏิเสธรับสินค้าหรือพัสดุตีกลับ ช่วยลดต้นทุนค่าขนส่งและปกป้องธุรกิจจากออเดอร์แกล้งสั่ง พัฒนาตามมาตรฐานความปลอดภัยและความเป็นส่วนตัวสูงสุด สอดคล้องตามเกณฑ์ Apple App Store Review Guidelines, Google Play Data Safety และ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)**
+**ระบบตรวจสอบความเสี่ยงลูกค้าเก็บเงินปลายทาง (COD) สำหรับร้านค้าออนไลน์**
 
-🌐 **ทดลองใช้งานจริง (Live Demo):** [https://3towson.github.io/low-code/](https://3towson.github.io/low-code/)  
-⚖️ **พอร์ทัลคัดค้านข้อมูลสำหรับผู้บริโภค (Public Dispute Portal):** [https://3towson.github.io/low-code/dispute.html](https://3towson.github.io/low-code/dispute.html)
+ตรวจประวัติลูกค้าก่อนแพ็กสินค้า ลดพัสดุตีกลับ และลดค่าขนส่งที่เสียไปกับออเดอร์ที่ไม่มีใครรับ
 
----
+<a href="https://play.google.com/store/apps/details?id=com.codcheck.app">
+  <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80">
+</a>
 
-## 📑 สารบัญ
-- [✨ ฟีเจอร์หลัก (Key Features)](#-ฟีเจอร์หลัก-key-features)
-- [🚦 เกณฑ์การประเมินระดับความเสี่ยง (Risk Assessment)](#-เกณฑ์การประเมินระดับความเสี่ยง-risk-assessment)
-- [🛡️ ความปลอดภัย ความเป็นส่วนตัว และ PDPA (Privacy & Security)](#️-ความปลอดภัย-ความเป็นส่วนตัว-และ-pdpa-privacy--security)
-- [🏗️ สถาปัตยกรรมระบบ (System Architecture)](#️-สถาปัตยกรรมระบบ-system-architecture)
-- [📁 โครงสร้างโปรเจกต์ (Project Structure)](#-โครงสร้างโปรเจกต์-project-structure)
-- [🚀 การติดตั้งและเริ่มต้นใช้งาน (Getting Started)](#-การติดตั้งและเริ่มต้นใช้งาน-getting-started)
-  - [1. ข้อกำหนดเบื้องต้น (Prerequisites)](#ข้อกำหนดเบื้องต้น-prerequisites)
-  - [2. การตั้งค่า Environment Variables](#2-การตั้งค่า-environment-variables)
-  - [3. การรันและการ Build Flutter App (Web / Android / Desktop)](#3-การรันและการ-build-flutter-app-web--android--desktop)
-  - [4. การรันการทดสอบและ Edge Functions](#4-การรันการทดสอบและ-edge-functions)
-- [🧪 การทดสอบและผลลัพธ์ (Testing & QA)](#-การทดสอบและผลลัพธ์-testing--qa)
-- [📱 ความพร้อมสำหรับการปล่อยขึ้น Store (App Store & Google Play Readiness)](#-ความพร้อมสำหรับการปล่อยขึ้น-store-app-store--google-play-readiness)
-- [🚢 การ Deploy ขึ้น GitHub Pages](#-การ-deploy-ขึ้น-github-pages)
-- [📄 ใบอนุญาต (License)](#-ใบอนุญาต-license)
+[ทดลองใช้บนเว็บ](https://3towson.github.io/low-code/) &nbsp;|&nbsp;
+[วิดีโอแนะนำ](https://www.youtube.com/watch?v=jFHQhbDkFak) &nbsp;|&nbsp;
+[นโยบายความเป็นส่วนตัว](https://3towson.github.io/low-code/privacy-policy.html) &nbsp;|&nbsp;
+[ยื่นคัดค้านข้อมูล](https://3towson.github.io/low-code/dispute.html)
+
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
+[![Deno](https://img.shields.io/badge/Deno-TypeScript-3178C6?style=flat-square&logo=deno&logoColor=white)](https://deno.com)
+[![Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev)
+[![Android](https://img.shields.io/badge/Target%20SDK-36-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
+[![Tests](https://img.shields.io/badge/tests-246%20Flutter%20%7C%20160%2B%20backend-brightgreen?style=flat-square)](docs/TEST_REPORT.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+
+</div>
 
 ---
 
-## ✨ ฟีเจอร์หลัก (Key Features)
+## วิดีโอแนะนำ
 
-### 1. 🔍 ระบบตรวจสอบความเสี่ยงลูกค้า COD (Customer Risk Check)
-- รองรับทั้งการค้นหาด้วยเบอร์โทรศัพท์โดยตรง หรือ **วางข้อความออเดอร์ดิบ (Raw Order Text)** จากแชทลูกค้า
-- **Smart Order Parser & Gemini AI Extract**: ตัดแบ่งหลายออเดอร์พร้อมกันอัตโนมัติ (Multi-order Splitting) และสกัดเบอร์โทรศัพท์ด้วย **Google Gemini AI API** พร้อมระบบตรวจจับเบอร์ด้วย Regular Expression แบบ Fallback ทันทีเมื่อออฟไลน์หรือ AI ไม่พร้อมใช้งาน
-- แสดงผลระดับความเสี่ยงอย่างชัดเจน (**เขียว / เหลือง / แดง**) พร้อมคำแนะนำการจัดส่ง จำนวนครั้ง และช่วงเวลาที่เคยถูกรายงาน
-- ใช้งานโหมดผู้เยี่ยมชม (Guest Mode) ได้ทันที (โควตาตรวจรวม 20 ครั้ง/วัน และ AI สกัดข้อความ 5 ครั้ง/วัน ต่อ IP รีเซ็ตเมื่อครบ 24 ชั่วโมง) พร้อมระบบ **Postgres Rate Limiting** ป้องกันการขูดข้อมูล (Scraping)
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=jFHQhbDkFak">
+    <img src="https://img.youtube.com/vi/jFHQhbDkFak/hqdefault.jpg" alt="วิดีโอแนะนำ COD Risk Shield" width="640">
+  </a>
+  <p><sub>คลิกที่ภาพเพื่อดูวิดีโอบน YouTube</sub></p>
+</div>
 
-### 2. 🛡️ สถาปัตยกรรม Privacy-First ไร้การเก็บเบอร์โทรจริง (Zero Raw Phone Storage)
-- **ไม่เก็บเบอร์โทรศัพท์จริงและชื่อลูกค้าลงฐานข้อมูลโดยเด็ดขาด** เพื่อสอดคล้องตามเกณฑ์ Apple Guideline 5.1.1(viii) และ PDPA
-- เบอร์โทรจะถูก Normalize และแปลงเป็น **HMAC-SHA256 Cryptographic Hash** บน Supabase Edge Function โดยใช้ Secret Key ฝั่งเซิร์ฟเวอร์
-- แสดงผลเบอร์โทรศัพท์ในรูปแบบ Masked เสมอ (เช่น `081-XXX-5678`)
-- มี **Public Dispute Portal** ให้ผู้บริโภคทั่วไปสามารถยื่นคัดค้านหรือใช้สิทธิขอลบข้อมูล (Right to Erasure) ได้โดยไม่ต้องดาวน์โหลดแอป
+## ภาพรวม
 
-### 3. 🏪 ระบบยืนยันตัวตนร้านค้า (Merchant KYC Verification)
-- ป้องกันการรายงานเท็จและการกลั่นแกล้ง ร้านค้าต้องผ่านการตรวจสอบ KYC ก่อนได้รับสิทธิ์ส่งรายงานลูกค้า
-- ข้อมูลการยื่น KYC: ลิงก์หน้าร้าน, หมวดหมู่สินค้า, เบอร์โทรศัพท์ติดต่อร้านค้า และ **หลักฐานยอดขาย/ส่งพัสดุจริงมากกว่า 50 ออเดอร์**
-- ผู้ดูแลระบบ (Admin) ตรวจสอบและอนุมัติก่อนเปิดสิทธิ์รายงานพฤติกรรมลูกค้า
+ร้านค้าออนไลน์ที่ส่งสินค้าแบบเก็บเงินปลายทางมักเจอลูกค้าปฏิเสธรับพัสดุ ติดต่อไม่ได้ หรือให้ที่อยู่ปลอม ทุกครั้งที่เกิดขึ้น ร้านต้องจ่ายค่าส่งทั้งขาไปและขากลับ และสินค้าค้างอยู่ระหว่างทางหลายวัน
 
-### 4. 📝 ระบบรายงานลูกค้าที่มีปัญหาพร้อมหลักฐาน (Problematic Customer Reporting)
-- ฟอร์มรายงานระบุ: เบอร์โทร, แพลตฟอร์ม (Shopee, Lazada, TikTok, Facebook, LINE, อื่นๆ), สาเหตุความเสียหาย, มูลค่าความเสียหาย และรายละเอียด
-- **บังคับแนบรูปภาพหลักฐานจริง (1–3 รูป)** จัดเก็บใน Supabase Storage Bucket แบบ Private พร้อม RLS เข้มงวด
-- ระบบป้องกันการส่งรายงานซ้ำ (Anti-duplicate Reports) จากร้านเดียวกันภายใน 7 วัน
-- รายงานเริ่มต้นที่สถานะ `pending` เพื่อให้แอดมินตรวจสอบความถูกต้องก่อนมีผลต่อระดับความเสี่ยง
+COD Risk Shield ให้ร้านค้าตรวจเบอร์โทรของลูกค้าเทียบกับรายงานจากร้านค้าอื่นที่ผ่านการยืนยันตัวตนแล้ว ผลลัพธ์แบ่งเป็น 3 ระดับ (เขียว เหลือง แดง) พร้อมคำแนะนำว่าควรส่งตามปกติ ควรโทรยืนยันก่อน หรือควรให้ลูกค้าโอนเงินก่อน
 
-### 5. 👮‍♂️ ระบบผู้ดูแลระบบและการดูแลความปลอดภัย UGC (Admin Moderation & UGC Safety)
-- **Admin Dashboard**: ตรวจสอบและอนุมัติ/ปฏิเสธรายงานลูกค้า และคำขอยืนยันตัวตนร้านค้า (KYC)
-- **ระบบระงับสิทธิ์ร้านค้า (Merchant Suspension)**: สั่งพักการใช้งานร้านค้าที่ส่งรายงานเท็จหรือละเมิดเงื่อนไข UGC พร้อมเพิกถอนเซสชัน (Revoke Session) ทันที
-- **Anti-KYC Bypass**: จดจำสถานะเดิมของร้านค้า (`status_before_suspend`) เมื่อปลดระงับจะไม่สามารถข้ามขั้นตอน KYC ได้
-- **Admin Audit Logs**: ตารางบันทึกประวัติการกระทำของแอดมินทุกขั้นตอน ตรวจสอบย้อนหลังได้อย่างโปร่งใส
+ระบบออกแบบโดยยึดความเป็นส่วนตัวเป็นหลัก ไม่เก็บเบอร์โทรจริงและชื่อลูกค้า และเปิดช่องทางให้ผู้ถูกรายงานยื่นคัดค้านได้ สอดคล้องกับ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA), Google Play Data Safety และ Apple App Store Review Guidelines
 
-### 6. 🧹 ระบบล้างข้อมูลและหลักฐานเก่าอัตโนมัติ (Automated Evidence Retention Purge)
-- ฟังก์ชัน **`purge-old-evidence`** ทำงานผ่าน Scheduled Cron (pg_cron + pg_net ผ่าน Supabase Vault) รันทุกวันเวลา 03:00 น. เพื่อลบภาพหลักฐานที่เก่ากว่า 12 เดือน และลบแถว `cod_reports` ที่เก่ากว่า 24 เดือนโดยอัตโนมัติ สอดคล้องตามกฎหมาย PDPA และช่วยประหยัดพื้นที่จัดเก็บข้อมูล
+### ช่องทางใช้งาน
 
-### 7. 📱 ฟังก์ชันและมาตรฐานเพื่อการปล่อยขึ้น App Store & Google Play
-- **ระบบลบบัญชีผู้ใช้ถาวร (Permanent Account Deletion)** ในแอปและ Edge Function สอดคล้องตามเกณฑ์ Apple Guideline 5.1.1(v) และ Google Play Data Safety
-- **ระบบกู้คืนรหัสผ่าน 3 ขั้นตอน (Password Recovery Flow)**: ส่งอีเมล OTP 6 หลักสำหรับยืนยันการตั้งรหัสผ่านใหม่ทางอีเมลที่ลงทะเบียน พร้อมหน้า Landing Page (`reset-password.html`, `email-verified.html`)
-- **Android Target SDK 36 (Android 16)** พร้อมการตั้งค่า Package Name `com.codcheck.app`, Release Keystore และการย่อ/Obfuscate โค้ดผ่าน R8 ตามค่าเริ่มต้นของ Flutter
-- **Offline Font Bundling**: ฝังฟอนต์ `Prompt` ในแอป ทำงานได้สมบูรณ์แม้ไม่มีการเชื่อมต่อเครือข่ายภายนอก
-- **Discard Confirmation Dialogs**: แจ้งเตือนยืนยันก่อนปิดหน้าจอเมื่อมีข้อมูลค้าง ป้องกันข้อมูลสูญหาย
-
-### 8. 🎨 ดีไซน์ระดับพรีเมียม สองภาษา และรองรับทุกแพลตฟอร์ม (Bilingual & Multi-Theme)
-- รองรับการสลับภาษาได้ทันที: **ภาษาไทย (TH)** และ **English (EN)**
-- รองรับธีม **Dark Mode** และ **Light Mode** พร้อมปุ่มสลับธีมด่วนบน AppBar
-- ออกแบบตามแนวคิด Material 3 ผสาน Modern Glassmorphism Responsive UI แสดงผลสวยงามทั้งบน Mobile, Tablet, Desktop และ Web
+| แพลตฟอร์ม | ช่องทาง |
+| :--- | :--- |
+| Android | [ดาวน์โหลดบน Google Play](https://play.google.com/store/apps/details?id=com.codcheck.app) |
+| เว็บเบราว์เซอร์ | [3towson.github.io/low-code](https://3towson.github.io/low-code/) |
+| iOS (15.0 ขึ้นไป) และ Windows | Build จากซอร์สโค้ด ดูหัวข้อ[เริ่มต้นพัฒนา](#เริ่มต้นพัฒนา) |
 
 ---
 
-## 🚦 เกณฑ์การประเมินระดับความเสี่ยง (Risk Assessment)
+## สารบัญ
 
-ระบบคำนวณความเสี่ยงด้วย PostgreSQL Function (`get_risk_level`) บนฐานข้อมูล Supabase ตามเงื่อนไขที่รัดกุมและเป็นธรรม:
-
-| ระดับความเสี่ยง | สัญลักษณ์ | เงื่อนไขการคำนวณ | คำแนะนำแก่ร้านค้า |
-| :--- | :---: | :--- | :--- |
-| **สีเขียว (Green)** | 🟢 | ไม่มีประวัติรายงานที่นับ (รายงานสถานะ `active` ภายใน 12 เดือนล่าสุด) | **"ส่งได้ตามปกติ"** |
-| **สีเหลือง (Yellow)** | 🟡 | มีรายงานที่นับอย่างน้อย 1 ครั้ง แต่ยังไม่เข้าเกณฑ์สีแดง | **"ควรโทรหรือทักยืนยันออเดอร์กับลูกค้าก่อนแพ็กสินค้า"** |
-| **สีแดง (Red)** | 🔴 | มีรายงานภายใน 90 วันล่าสุดจากร้านค้าต่างกันตั้งแต่ **2 ร้านขึ้นไป** โดยร้านค้าที่รายงานต้องมีอายุบัญชีไม่น้อยกว่า 7 วัน | **"ไม่แนะนำให้ส่งแบบเก็บเงินปลายทาง ควรให้ลูกค้าโอนชำระเงินก่อน"** |
-
-### สาเหตุการรายงานที่รองรับ (Report Reasons)
-- `refused_delivery`: ปฏิเสธรับสินค้า / พัสดุตีกลับ
-- `unreachable`: ติดต่อไม่ได้ / ปิดเครื่อง / บล็อกเบอร์
-- `fake_address`: ที่อยู่ปลอมหรือไม่ถูกต้อง
-- `other`: อื่นๆ (สามารถระบุคำอธิบายเพิ่มเติมได้)
-
-### แพลตฟอร์มที่รองรับ (Platforms)
-- Shopee, Lazada, TikTok, Facebook, LINE, และ Other (อื่นๆ)
+- [ฟีเจอร์หลัก](#ฟีเจอร์หลัก)
+- [การประเมินระดับความเสี่ยง](#การประเมินระดับความเสี่ยง)
+- [ความเป็นส่วนตัวและความปลอดภัย](#ความเป็นส่วนตัวและความปลอดภัย)
+- [สถาปัตยกรรมระบบ](#สถาปัตยกรรมระบบ)
+- [เทคโนโลยีที่ใช้](#เทคโนโลยีที่ใช้)
+- [โครงสร้างโปรเจกต์](#โครงสร้างโปรเจกต์)
+- [เริ่มต้นพัฒนา](#เริ่มต้นพัฒนา)
+- [การทดสอบ](#การทดสอบ)
+- [ความพร้อมสำหรับการเผยแพร่บน Store](#ความพร้อมสำหรับการเผยแพร่บน-store)
+- [Deploy เว็บขึ้น GitHub Pages](#deploy-เว็บขึ้น-github-pages)
+- [เอกสารเพิ่มเติม](#เอกสารเพิ่มเติม)
+- [ติดต่อ](#ติดต่อ)
+- [สัญญาอนุญาต](#สัญญาอนุญาต)
 
 ---
 
-## 🛡️ ความปลอดภัย ความเป็นส่วนตัว และ PDPA (Privacy & Security)
+## ฟีเจอร์หลัก
 
+### ตรวจความเสี่ยงลูกค้า
+
+- ค้นหาด้วยเบอร์โทรโดยตรง (รองรับเลขไทย ขีด และช่องว่าง) หรือวางข้อความออเดอร์จากแชทลูกค้าทั้งก้อน
+- แยกหลายออเดอร์ในข้อความเดียวและดึงเบอร์โทรออกมาด้วย Google Gemini หาก AI ใช้งานไม่ได้ ระบบจะสลับไปใช้ Regular Expression ให้ทันที
+- ตรวจหลายออเดอร์พร้อมกันได้ในครั้งเดียว
+- ผลลัพธ์แสดงระดับความเสี่ยง จำนวนครั้งและช่วงเวลาที่เคยถูกรายงาน พร้อมคำแนะนำการจัดส่ง
+- ทดลองใช้ได้โดยไม่ต้องสมัคร (Guest) ตรวจได้ 20 ครั้งต่อวัน และใช้ AI ดึงข้อมูลจากข้อความได้ 5 ครั้งต่อวัน ต่อ IP
+
+### รายงานลูกค้าพร้อมหลักฐาน
+
+- ระบุเบอร์โทร แพลตฟอร์มที่ขาย สาเหตุ มูลค่าความเสียหาย และรายละเอียดเพิ่มเติม
+- ต้องแนบรูปหลักฐาน 1 ถึง 3 รูป จัดเก็บใน Private Storage Bucket ที่ควบคุมสิทธิ์ด้วย Row Level Security
+- ร้านเดียวกันรายงานเบอร์เดิมซ้ำภายใน 7 วันไม่ได้
+- รายงานใหม่อยู่ในสถานะ `pending` และยังไม่มีผลต่อระดับความเสี่ยงจนกว่าแอดมินจะตรวจสอบ
+
+### ยืนยันตัวตนร้านค้า (KYC)
+
+- ร้านค้าต้องผ่าน KYC ก่อนจึงจะส่งรายงานได้ เพื่อป้องกันการรายงานเท็จและการกลั่นแกล้ง
+- ข้อมูลที่ใช้ยื่น ได้แก่ ลิงก์หน้าร้าน หมวดหมู่สินค้า เบอร์ติดต่อร้าน และหลักฐานการขายหรือส่งพัสดุจริงมากกว่า 50 ออเดอร์
+- แอดมินตรวจสอบและอนุมัติก่อนเปิดสิทธิ์การรายงาน
+
+### ระบบแอดมินและการดูแลเนื้อหา
+
+- แดชบอร์ดสำหรับอนุมัติหรือปฏิเสธรายงานและคำขอ KYC
+- ระงับร้านค้าที่รายงานเท็จหรือละเมิดเงื่อนไข พร้อมเพิกถอนเซสชันทันที
+- เมื่อปลดระงับ ร้านค้าจะกลับสู่สถานะเดิม (`status_before_suspend`) จึงข้ามขั้นตอน KYC ไม่ได้
+- บันทึกการกระทำของแอดมินทุกขั้นตอนไว้ใน `admin_audit_logs` เพื่อตรวจสอบย้อนหลัง
+
+### บัญชีผู้ใช้
+
+- ลบบัญชีถาวรได้จากในแอป
+- กู้คืนรหัสผ่าน 3 ขั้นตอนด้วยรหัส OTP 6 หลักทางอีเมล
+
+### ประสบการณ์การใช้งาน
+
+- สลับภาษาไทยและอังกฤษได้ทันที
+- รองรับธีมสว่างและธีมมืด
+- ดีไซน์ Material 3 แบบ Responsive ใช้งานได้ทั้งมือถือ แท็บเล็ต เดสก์ท็อป และเว็บ
+- ฝังฟอนต์ Prompt ไว้ในแอป ตัวอักษรแสดงผลถูกต้องแม้เครือข่ายไม่เสถียร
+- ถามยืนยันก่อนออกจากหน้าที่ยังมีข้อมูลกรอกค้างอยู่
+
+---
+
+## การประเมินระดับความเสี่ยง
+
+ระดับความเสี่ยงคำนวณด้วย PostgreSQL function `get_risk_level` บน Supabase
+
+| ระดับ | เงื่อนไข | คำแนะนำสำหรับร้านค้า |
+| :---: | :--- | :--- |
+| ![Green](https://img.shields.io/badge/GREEN-2ea44f?style=flat-square) | ไม่มีรายงานสถานะ `active` ภายใน 12 เดือนล่าสุด | ส่งได้ตามปกติ |
+| ![Yellow](https://img.shields.io/badge/YELLOW-dbab09?style=flat-square) | มีรายงานที่นับอย่างน้อย 1 ครั้ง แต่ยังไม่เข้าเกณฑ์สีแดง | โทรหรือทักยืนยันออเดอร์กับลูกค้าก่อนแพ็กสินค้า |
+| ![Red](https://img.shields.io/badge/RED-cf222e?style=flat-square) | ภายใน 90 วันล่าสุด มีรายงานจากร้านค้าต่างกันตั้งแต่ 2 ร้านขึ้นไป และแต่ละร้านมีอายุบัญชีอย่างน้อย 7 วัน ณ วันที่รายงาน | ไม่แนะนำให้ส่งแบบเก็บเงินปลายทาง ควรให้ลูกค้าโอนเงินก่อน |
+
+**สาเหตุที่รายงานได้**
+
+| รหัส | ความหมาย |
+| :--- | :--- |
+| `refused_delivery` | ปฏิเสธรับสินค้า หรือพัสดุตีกลับ |
+| `unreachable` | ติดต่อไม่ได้ ปิดเครื่อง หรือบล็อกเบอร์ |
+| `fake_address` | ที่อยู่ปลอมหรือไม่ถูกต้อง |
+| `other` | อื่น ๆ (ระบุรายละเอียดเพิ่มเติมได้) |
+
+**แพลตฟอร์มที่รองรับ:** Shopee, Lazada, TikTok, Facebook, LINE และอื่น ๆ
+
+---
+
+## ความเป็นส่วนตัวและความปลอดภัย
+
+```mermaid
+flowchart LR
+    A["เบอร์โทรลูกค้า"] --> B["Normalize<br/>แปลงเลขไทย และ +66 เป็น 0<br/>ตรวจรูปแบบ ^0[689]\d{8}$"]
+    B --> C["HMAC-SHA256<br/>ด้วย PHONE_HASH_SECRET<br/>(อยู่บนเซิร์ฟเวอร์เท่านั้น)"]
+    C --> D[("cod_reports<br/>เก็บเฉพาะ phone_hash")]
+    B --> E["แสดงผลแบบ Mask<br/>081-XXX-5678"]
 ```
-[หมายเลขโทรศัพท์ลูกค้า]
-         │
-         ▼
-[Edge Function: Normalize เบอร์โทร]  (แปลงเลขไทย, +66 -> 0, ตรวจ regex ^0[689]\d{8}$)
-         │
-         ▼
-[HMAC-SHA256 + Server-side Secret]  (PHONE_HASH_SECRET อยู่บนเซิร์ฟเวอร์เท่านั้น)
-         │
-         ▼
-  [phone_hash 64 chars] ───────────────► บันทึกลงตาราง cod_reports
-         │
-         ▼
-[Masking สำหรับแสดงผล: 081-XXX-5678] ──► ส่งกลับแสดงผลบนหน้าบ้าน (ปลอดภัย 100%)
-```
 
-1. **การเข้ารหัสทางเดียว (One-Way Hashing)**: หมายเลขโทรศัพท์จะถูกแปลงเป็น `phone_hash` 64 ตัวอักษรด้วย HMAC-SHA256 ฝั่งไคลเอนต์ไม่มี Secret Key และไม่มีการบันทึกเบอร์โทรศัพท์จริงในฐานข้อมูล
-2. **ไม่เก็บชื่อลูกค้า (Zero Customer Name Storage)**: ระบบไม่บันทึกชื่อลูกค้าปลายทางลงในตารางรายงาน (`customer_name` เป็น NULL เสมอ) เพื่อลดการเก็บข้อมูลส่วนบุคคลเกินความจำเป็น (Data Minimization)
-3. **การควบคุมการเข้าถึง (Row Level Security - RLS)**: ตาราง `cod_reports` ถูกปิดกั้นการเข้าถึงโดยตรงจากฝั่ง Client การตรวจสอบและบันทึกรายงานต้องกระทำผ่าน Edge Functions ที่ผ่านการยืนยันตัวตนแล้วเท่านั้น
-4. **การจำกัดอัตราการเรียกใช้งาน (Rate Limiting)**: ใช้ PostgreSQL Rate Limiting จำกัดจำนวนครั้งการตรวจสอบเบอร์โทรต่อนาที/ชั่วโมง ทั้งสำหรับ Guest (อิงตาม IP) และ User ร้านค้า
-5. **นโยบายการทำลายข้อมูลตามอายุ (12-Month Retention)**: ข้อมูลและรูปภาพหลักฐานจะถูกลบถาวรเมื่อครบกำหนด 12 เดือนผ่านระบบ Automated Cron Job
+1. **Hash ทางเดียว** เบอร์โทรถูกแปลงเป็น `phone_hash` ความยาว 64 ตัวอักษรด้วย HMAC-SHA256 บน Edge Function โดย Secret Key อยู่ฝั่งเซิร์ฟเวอร์เท่านั้น ฐานข้อมูลไม่มีเบอร์โทรจริง
+2. **ไม่เก็บชื่อลูกค้า** คอลัมน์ `customer_name` เป็น `NULL` เสมอ ตามหลักการเก็บข้อมูลเท่าที่จำเป็น (Data Minimization)
+3. **Row Level Security** แอปอ่านหรือเขียนตาราง `cod_reports` โดยตรงไม่ได้ ทุกคำขอต้องผ่าน Edge Function ที่ยืนยันตัวตนแล้ว
+4. **Rate Limiting ใน PostgreSQL** จำกัดจำนวนคำขอรายนาทีและรายวัน แยกระหว่าง Guest (นับตาม IP) กับบัญชีร้านค้า เพื่อป้องกันการไล่ดึงข้อมูล
+5. **ลบข้อมูลตามอายุโดยอัตโนมัติ** ฟังก์ชัน `purge-old-evidence` ทำงานทุกวันเวลา 03:00 น. (เวลาประเทศไทย) ผ่าน pg_cron และ pg_net โดยลบรูปหลักฐานที่เก่ากว่า 12 เดือน และรายงานที่เก่ากว่า 24 เดือน
+6. **สิทธิ์ของเจ้าของข้อมูล** ผู้ถูกรายงานยื่นคัดค้านหรือขอลบข้อมูลได้ผ่าน [Public Dispute Portal](https://3towson.github.io/low-code/dispute.html) โดยไม่ต้องติดตั้งแอป
 
 ---
 
-## 🏗️ สถาปัตยกรรมระบบ (System Architecture)
+## สถาปัตยกรรมระบบ
 
 ```mermaid
 flowchart TD
-    subgraph Clients["Frontend Clients (Flutter Multi-platform)"]
-        FlutterApp["📱 Mobile (Android SDK 36 / iOS 15+)\n💻 Desktop (Windows / macOS / Linux)\n🌐 Web (GitHub Pages / PWA)"]
+    subgraph Clients["Flutter App"]
+        FlutterApp["Android (Target SDK 36) / iOS 15+<br/>Windows<br/>Web (GitHub Pages)"]
     end
 
-    subgraph SupabasePlatform["Supabase Cloud Platform"]
+    subgraph SupabasePlatform["Supabase"]
         subgraph EdgeLayer["Edge Functions (Deno / TypeScript)"]
-            CheckFn["🔍 check-customer\n(ตรวจประวัติ / คำนวณความเสี่ยง)"]
-            ReportFn["📝 report-customer\n(บันทึกรายงานลูกค้า)"]
-            DeleteFn["🗑️ delete-account\n(ลบบัญชีตามเกณฑ์ Apple)"]
-            PurgeFn["🧹 purge-old-evidence\n(ลบหลักฐานเก่าเกิน 12 เดือน)"]
-            SharedLib["📦 _shared\n(Normalize, HMAC Hash, Rate Limit)"]
+            CheckFn["check-customer<br/>ตรวจประวัติและคำนวณความเสี่ยง"]
+            ReportFn["report-customer<br/>บันทึกรายงานลูกค้า"]
+            DeleteFn["delete-account<br/>ลบบัญชีผู้ใช้ถาวร"]
+            PurgeFn["purge-old-evidence<br/>ลบหลักฐานและรายงานที่หมดอายุ"]
+            SharedLib["_shared<br/>Normalize, HMAC, Gemini extraction"]
         end
 
-        subgraph Database["PostgreSQL 15 Database"]
-            SellersTable[("sellers\n(ร้านค้า & สถานะ KYC)")]
-            ReportsTable[("cod_reports\n(เก็บเฉพาะ phone_hash)")]
-            AuditLogsTable[("admin_audit_logs\n(ประวัติการตรวจสอบของแอดมิน)")]
-            RateLimitTable[("rate_limits\n(ควบคุมความถี่การเรียกใช้งาน)")]
-            RiskRPC["⚙️ RPC: get_risk_level()"]
-            AdminRPC["⚙️ RPC: admin_list_merchants()"]
-            RLS{"Row Level Security (RLS)"}
+        subgraph Database["PostgreSQL"]
+            SellersTable[("sellers<br/>ร้านค้าและสถานะ KYC")]
+            ReportsTable[("cod_reports<br/>เก็บเฉพาะ phone_hash")]
+            AuditLogsTable[("admin_audit_logs<br/>ประวัติการทำงานของแอดมิน")]
+            RateLimitTable[("rate_limits<br/>ควบคุมความถี่การเรียกใช้")]
+            RiskRPC["RPC: get_risk_level()"]
+            RLS{"Row Level Security"}
         end
 
-        subgraph StorageLayer["Private Storage Buckets"]
-            EvidenceBucket[("📂 evidence bucket\n(รูปภาพหลักฐาน มีสิทธิ์เข้าถึงเฉพาะ)")]
+        subgraph StorageLayer["Storage"]
+            EvidenceBucket[("evidence<br/>Private bucket สำหรับรูปหลักฐาน")]
         end
 
-        CronService["⏰ pg_cron / Scheduled Trigger\n(รันคำสั่งล้างข้อมูลทุกวัน เวลา 03:00 น.)"]
-        AuthService["🔐 Supabase Auth\n(OTP / Email Verification / Token Hash)"]
+        CronService["pg_cron + pg_net<br/>รันทุกวัน 03:00 น."]
+        AuthService["Supabase Auth<br/>Email OTP / Email Verification"]
     end
 
-    subgraph ExternalServices["External AI Services"]
-        GeminiAPI["🧠 Google Gemini AI API\n(สกัดชื่อ-เบอร์โทร และแยกออเดอร์)"]
+    subgraph External["External Services"]
+        GeminiAPI["Google Gemini API<br/>ดึงเบอร์โทรและแยกออเดอร์"]
     end
 
-    FlutterApp -->|REST / HTTPS| CheckFn
-    FlutterApp -->|REST / HTTPS| ReportFn
-    FlutterApp -->|REST / HTTPS| DeleteFn
+    FlutterApp -->|HTTPS| CheckFn
+    FlutterApp -->|HTTPS| ReportFn
+    FlutterApp -->|HTTPS| DeleteFn
     FlutterApp -->|Supabase SDK| AuthService
     FlutterApp -->|Signed Upload| EvidenceBucket
 
-    CheckFn -->|AI Extraction| GeminiAPI
     CheckFn --> SharedLib
     ReportFn --> SharedLib
-    DeleteFn --> SharedLib
-    PurgeFn --> EvidenceBucket
-
+    SharedLib -->|AI Extraction| GeminiAPI
+    CheckFn --> RateLimitTable
     CheckFn --> RiskRPC
     RiskRPC --> ReportsTable
     ReportFn --> RLS
     RLS --> ReportsTable
     AuthService --> SellersTable
     CronService -->|HTTP Trigger| PurgeFn
+    PurgeFn --> EvidenceBucket
+    PurgeFn --> ReportsTable
 ```
 
 ---
 
-## 📁 โครงสร้างโปรเจกต์ (Project Structure)
+## เทคโนโลยีที่ใช้
+
+| ส่วน | เทคโนโลยี |
+| :--- | :--- |
+| แอปพลิเคชัน | Flutter (Dart), Material 3 |
+| Backend | Supabase: PostgreSQL, Auth, Storage และ Edge Functions (Deno / TypeScript) |
+| AI | Google Gemini API พร้อม Regex fallback |
+| งานตั้งเวลา | pg_cron, pg_net, Supabase Vault |
+| เว็บ | Flutter Web บน GitHub Pages |
+
+---
+
+## โครงสร้างโปรเจกต์
 
 ```text
-├── app/                                # 📱 แอปพลิเคชัน Flutter (Multi-platform)
-│   ├── android/                        # การตั้งค่า Android (Target SDK 36, Release Signing)
-│   ├── ios/                            # การตั้งค่า iOS (Privacy Usage Descriptions)
-│   ├── web/                            # การตั้งค่า Flutter Web และ Landing Pages
-│   │   ├── email-verified.html         # หน้า Landing Page เมื่อยืนยันอีเมลสำเร็จ
-│   │   └── reset-password.html         # หน้า Landing Page สำหรับตั้งรหัสผ่านใหม่ผ่าน Web
-│   ├── assets/
-│   │   ├── fonts/                      # ฟอนต์ Prompt สำหรับ Offline Bundling
-│   │   └── icon/                       # ภาพไอคอนแอปพลิเคชัน (1024x1024 ไม่มี Alpha)
+.
+├── app/                        แอป Flutter (Android, iOS, Web, Windows)
 │   ├── lib/
-│   │   ├── localization/               # ระบบ 2 ภาษา (Thai / English)
-│   │   ├── pages/                      # หน้าจอทั้งหมดของแอปพลิเคชัน
-│   │   │   ├── admin_dashboard_page.dart # แดชบอร์ดตรวจสอบ KYC & รายงานลูกค้าสำหรับแอดมิน
-│   │   │   ├── home_page.dart          # หน้าหลักตรวจสอบความเสี่ยงลูกค้า
-│   │   │   ├── login_page.dart         # หน้าเข้าสู่ระบบ
-│   │   │   ├── report_customer_page.dart # หน้ารายงานลูกค้าพร้อมแนบหลักฐาน
-│   │   │   ├── reset_password_page.dart  # หน้าขอกู้คืนรหัสผ่าน (3-Step Flow)
-│   │   │   ├── set_new_password_page.dart# หน้าระบุรหัสผ่านใหม่
-│   │   │   └── signup_page.dart        # หน้าลงทะเบียนร้านค้าใหม่
-│   │   ├── services/                   # เลเยอร์เชื่อมต่อเซิร์ฟเวอร์
-│   │   │   ├── admin_service.dart      # จัดการสิทธิ์แอดมินและการ Moderation
-│   │   │   ├── app_settings.dart       # จัดการสถานะภาษาและธีมของแอป
-│   │   │   ├── auth_service.dart       # ยืนยันตัวตน ล็อกอิน รีเซ็ตรหัสผ่าน ลบบัญชี
-│   │   │   ├── check_service.dart      # เรียกตรวจประวัติลูกค้าผ่าน Edge Function
-│   │   │   ├── evidence_storage_service.dart # อัปโหลดและจัดการภาพหลักฐาน
-│   │   │   ├── merchant_kyc_service.dart# ส่งและตรวจสอบข้อมูล KYC ร้านค้า
-│   │   │   └── report_service.dart     # ส่งรายงานพฤติกรรมลูกค้า
-│   │   ├── utils/                      # เครื่องมือแยกออเดอร์และ Format ข้อความ
-│   │   ├── widgets/                    # วิดเจ็ตที่ใช้ซ้ำในแอปพลิเคชัน
-│   │   │   ├── check_panel.dart        # แผงช่องค้นหาและผลลัพธ์ระดับความเสี่ยง
-│   │   │   ├── delete_account_dialog.dart # กล่องขอยืนยันการลบบัญชีผู้ใช้ถาวร
-│   │   │   ├── merchant_kyc_dialog.dart# กล่องยื่นเอกสารยืนยันตัวตนร้านค้า
-│   │   │   ├── settings_dialog.dart    # กล่องตั้งค่าภาษาและธีม
-│   │   │   ├── error_banner.dart       # แถบแจ้งเตือนข้อผิดพลาด
-│   │   │   └── page_body.dart          # เลย์เอาต์จัดกึ่งกลาง Responsive
-│   │   ├── theme.dart                  # Modern Material 3 Light & Dark Theme Data
-│   │   └── main.dart                   # จุดเริ่มต้นโปรแกรม
-│   ├── test/                           # ชุดการทดสอบ Flutter Unit & Widget (244 tests)
-│   └── pubspec.yaml                    # การกำหนด Dependencies และ Assets
+│   │   ├── pages/              หน้าจอหลัก: ตรวจความเสี่ยง, รายงานลูกค้า, เข้าสู่ระบบ,
+│   │   │                       สมัครร้านค้า, กู้คืนรหัสผ่าน, แดชบอร์ดแอดมิน
+│   │   ├── services/           เชื่อมต่อ Supabase: auth, check, report, KYC, evidence, admin
+│   │   ├── widgets/            คอมโพเนนต์ที่ใช้ซ้ำ
+│   │   ├── utils/              แยกออเดอร์, จัดรูปแบบเบอร์โทร, ตรวจความถูกต้องของข้อมูล
+│   │   ├── localization/       ข้อความภาษาไทยและอังกฤษ
+│   │   ├── theme.dart          ธีม Material 3 แบบสว่างและมืด
+│   │   └── main.dart
+│   ├── web/                    หน้าเว็บประกอบ: นโยบายความเป็นส่วนตัว, ข้อกำหนดการใช้งาน,
+│   │                           คัดค้านข้อมูล, ลบบัญชี, ยืนยันอีเมล, ตั้งรหัสผ่านใหม่
+│   ├── assets/                 ฟอนต์ Prompt และไอคอนแอป
+│   └── test/                   Flutter unit และ widget tests
 │
-├── supabase/                           # ⚡ Supabase Backend & Database
-│   ├── migrations/                     # SQL Migrations (19 migrations: Schema, RLS, KYC, Cron, Audit)
-│   └── functions/                      # Deno Edge Functions
-│       ├── _shared/                    # Phone Normalizer, HMAC Hasher, Rate Limit, Period
-│       ├── check-customer/             # ฟังก์ชันตรวจสอบประวัติลูกค้า (AI + Regex)
-│       ├── report-customer/            # ฟังก์ชันรับรายงานลูกค้าพร้อมตรวจ KYC
-│       ├── delete-account/             # ฟังก์ชันลบบัญชีผู้ใช้ถาวรตามเกณฑ์ Store
-│       └── purge-old-evidence/         # ฟังก์ชันตั้งเวลาลบหลักฐานเก่าเกิน 12 เดือน
+├── supabase/
+│   ├── migrations/             SQL migrations 19 ไฟล์ (schema, RLS, risk level, KYC,
+│   │                           rate limit, audit log, cron)
+│   └── functions/
+│       ├── _shared/            Normalize และ hash เบอร์โทร, ดึงข้อมูลด้วย Gemini
+│       ├── check-customer/
+│       ├── report-customer/
+│       ├── delete-account/
+│       └── purge-old-evidence/
 │
-├── scripts/                            # 🛠️ สคริปต์ Deno, CI/CD และ Deployment
-│   ├── check_setup.ts                  # ตรวจสอบการเชื่อมต่อ Supabase & Gemini
-│   ├── seed_demo.ts                    # สคริปต์สร้างข้อมูลจำลองเพื่อการสาธิต
-│   ├── seed_reviewer_accounts.ts       # สร้างบัญชีทดสอบสำหรับทีมงาน Apple / Google Review
-│   ├── test_part1.ts - 7.ts            # ชุดทดสอบอัตโนมัติของระบบ Backend
-│   ├── test_p0_1.ts / 4.ts / 6.ts      # ชุดทดสอบการลบบัญชี, UGC Moderation, Rate Limit
-│   ├── e2e_test.ts                     # End-to-End Test เชื่อมต่อ Edge Functions จริง
-│   └── deploy_web.ps1                  # สคริปต์สร้างและ Deploy Flutter Web สู่ GitHub Pages
-│
-└── docs/                               # 📚 เอกสารทางเทคนิคและคู่มือการปล่อยขึ้น Store
-    ├── PROJECT_CONTEXT.md              # ขอบเขตและข้อกำหนดทางเทคนิคของระบบ
-    ├── TEST_REPORT.md                  # รายงานสรุปผลการทดสอบทั้งหมดอย่างละเอียด
-    ├── STORE_BUILD_GUIDE.md            # คู่มือการเตรียม Build AAB/IPA สำหรับ Store
-    ├── STORE_PRIVACY_DATA_SAFETY.md    # รายละเอียดการตอบแบบสอบถาม Data Safety & Privacy
-    ├── APPLE_REVIEW_NOTES.md           # ข้อมูลชี้แจงทีมงาน Apple Review (Guideline 5.1.1)
-    ├── GOOGLE_PLAY_REVIEW_NOTES.md     # ข้อมูลชี้แจงทีมงาน Google Play Review
-    └── STORE_READINESS_REVIEW_*.md     # บันทึกการรีวิวความพร้อมของสโตร์ในแต่ละรอบ
+├── scripts/                    สคริปต์ Deno: ตรวจการตั้งค่า, seed ข้อมูล, ทดสอบ backend,
+│                               E2E test และ deploy เว็บ
+├── tests/fixtures/             ข้อมูลออเดอร์ตัวอย่างสำหรับทดสอบ
+└── docs/                       เอกสารเทคนิค รายงานผลทดสอบ และเอกสารสำหรับ Store review
 ```
 
 ---
 
-## 🚀 การติดตั้งและเริ่มต้นใช้งาน (Getting Started)
+## เริ่มต้นพัฒนา
 
-### ข้อกำหนดเบื้องต้น (Prerequisites)
+### 1. สิ่งที่ต้องมี
+
 - [Git](https://git-scm.com/)
-- [Flutter SDK](https://flutter.dev/docs/get-started/install) (3.13 ขึ้นไป แนะนำ 3.24+)
-- [Node.js](https://nodejs.org/) (v18+) หรือ [Deno](https://deno.land/) (v1.40+)
-- บัญชี [Supabase](https://supabase.com/) และ [Google AI Studio](https://aistudio.google.com/)
-- (สำหรับการทำ Build Android) JDK 17 และ Android SDK (Target API 36)
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) ที่มาพร้อม Dart 3.13.4 ขึ้นไป (ตาม `app/pubspec.yaml`)
+- [Deno](https://deno.com/) สำหรับสคริปต์และ Edge Functions
+- [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started)
+- บัญชี [Supabase](https://supabase.com/) และ API key จาก [Google AI Studio](https://aistudio.google.com/)
+- สำหรับ build Android: JDK 17 และ Android SDK (API 36)
 
----
+### 2. ตั้งค่า Environment Variables
 
-### 2. การตั้งค่า Environment Variables
-
-คัดลอกไฟล์ตัวอย่าง `.env.example` เป็น `.env` ใน Root Directory:
+คัดลอกไฟล์ตัวอย่างไว้ที่ root ของโปรเจกต์
 
 ```bash
 cp .env.example .env
 ```
 
-กรอกข้อมูลสำคัญใน `.env`:
+แล้วกรอกค่าใน `.env`
+
 ```env
 SUPABASE_PROJECT_REF=your_supabase_project_ref
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_ANON_KEY=your_supabase_anon_key
 SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-1.5-flash
-TEST_USER_PASSWORD=YourSecurePassword123!
-PHONE_HASH_SECRET=your_32_character_long_secret_hash_key
+GEMINI_MODEL=your_gemini_model
+TEST_USER_PASSWORD=your_test_user_password
+PHONE_HASH_SECRET=your_secret_at_least_32_characters
 ```
 
-สำหรับฝั่ง **Flutter App** ให้สร้างไฟล์ `app/.env.flutter`:
+สำหรับแอป Flutter ให้สร้างไฟล์ `app/.env.flutter`
+
 ```env
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
----
+> ไฟล์ `.env` ทั้งสองไฟล์มีค่าลับ ห้าม commit ขึ้น Git
 
-### 3. การรันและการ Build Flutter App (Web / Android / Desktop)
-
-เข้าไปที่โฟลเดอร์ `app/` และติดตั้งแพ็กเกจ:
+### 3. ตั้งค่า Supabase
 
 ```bash
-cd app
-flutter pub get
+supabase link --project-ref your_supabase_project_ref
+supabase db push
+supabase secrets set PHONE_HASH_SECRET=... GEMINI_API_KEY=... GEMINI_MODEL=...
+supabase functions deploy check-customer report-customer delete-account purge-old-evidence
 ```
 
-#### 🌐 รันบน Web Browser (Chrome / Edge):
-```bash
-flutter run -d chrome --dart-define-from-file=.env.flutter
-```
+งานล้างข้อมูลรายวันอ่าน `project_url` และ `service_role_key` จาก Supabase Vault ดูรายละเอียดใน `supabase/migrations/20261015000001_cron_schedule_vault.sql`
 
-#### 📱 รันบน Android Device หรือ Emulator:
-```bash
-flutter run -d android --dart-define-from-file=.env.flutter
-```
+ตรวจว่าเชื่อมต่อ Supabase และ Gemini ได้
 
-#### 💻 รันบน Windows Desktop:
-```bash
-flutter run -d windows --dart-define-from-file=.env.flutter
-```
-
-#### 📦 การคอมไพล์สำหรับนำส่ง Google Play (Android App Bundle - AAB):
-1. สร้างไฟล์ Keystore และตั้งค่า [app/android/key.properties](app/android/key.properties) ตามคำแนะนำใน [docs/STORE_BUILD_GUIDE.md](docs/STORE_BUILD_GUIDE.md)
-2. รันคำสั่งคอมไพล์:
-```bash
-cd app
-flutter build appbundle --release --dart-define-from-file=.env.flutter
-```
-*(ไฟล์ `.aab` พร้อมอัปโหลดจะถูกสร้างไว้ที่ `app/build/app/outputs/bundle/release/app-release.aab`)*
-
----
-
-### 4. การรันการทดสอบและ Edge Functions
-
-#### ตรวจสอบความพร้อมของระบบและการเชื่อมต่อ Supabase & Gemini:
 ```bash
 deno run --allow-net --allow-read --allow-env scripts/check_setup.ts
 ```
 
-#### สร้างบัญชีทดสอบสำหรับ Reviewer (Store Review):
+### 4. รันแอป
+
+```bash
+cd app
+flutter pub get
+
+flutter run -d chrome  --dart-define-from-file=.env.flutter   # เว็บ
+flutter run -d android --dart-define-from-file=.env.flutter   # Android
+flutter run -d windows --dart-define-from-file=.env.flutter   # Windows
+```
+
+### 5. Build สำหรับ Google Play
+
+1. สร้าง Keystore และตั้งค่า `app/android/key.properties` ตาม [docs/STORE_BUILD_GUIDE.md](docs/STORE_BUILD_GUIDE.md)
+2. Build Android App Bundle
+
+```bash
+cd app
+flutter build appbundle --release --dart-define-from-file=.env.flutter
+```
+
+ไฟล์ที่ได้อยู่ที่ `app/build/app/outputs/bundle/release/app-release.aab`
+
+### 6. สร้างบัญชีทดสอบสำหรับทีม Store Review
+
 ```bash
 deno run --allow-net --allow-read --allow-env scripts/seed_reviewer_accounts.ts
 ```
 
-#### รันการทดสอบ Unit Tests ของ Shared Functions (Phone & Period):
-```bash
-deno test supabase/functions/_shared/phone.test.ts
-deno test supabase/functions/_shared/period.test.ts
-```
+---
 
-#### รัน End-to-End Test ครบวงจร:
+## การทดสอบ
+
+โปรเจกต์พัฒนาแบบ Test-Driven Development ครอบคลุมฐานข้อมูล Edge Functions ความปลอดภัย และหน้าจอแอป
+
 ```bash
+# Flutter
+cd app
+flutter test
+flutter analyze
+
+# Shared functions ของ backend
+deno test supabase/functions/_shared/
+
+# End-to-end ผ่าน Edge Functions จริง
 deno run --allow-net --allow-read --allow-env scripts/e2e_test.ts
 ```
 
----
-
-## 🧪 การทดสอบและผลลัพธ์ (Testing & QA)
-
-ระบบนี้พัฒนาด้วยกระบวนการ **Test-Driven Development (TDD)** ครอบคลุมการทดสอบทั้งส่วนฐานข้อมูล, Edge Functions, ความปลอดภัย และ User Interface:
-
-- **Flutter Test Suite: 244/244 เคส ผ่าน 100%**
-  ```bash
-  cd app
-  flutter test
-  ```
-- **Flutter Analyze: No issues found (ผ่านการตรวจ Lint สะอาด 100%)**
-  ```bash
-  cd app
-  flutter analyze
-  ```
-- **Automated Backend Tests (Deno & PostgreSQL): 160+ เคส ผ่าน 100%** (ดูรายละเอียดใน [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md))
-
-| หมวดหมู่การทดสอบ | ขอบเขตการทดสอบ | ผลลัพธ์ |
+| หมวดการทดสอบ | ขอบเขต | ผลลัพธ์ |
 | :--- | :--- | :---: |
-| **Database & Schema** | Constraints, Verification Status, Platform, Amount checks, Audit Logs | ✅ ผ่าน 12/12 |
-| **Security & RLS** | บล็อกไม่ให้ Client เข้าถึงตารางรายงานโดยตรง และป้องกันรายงานซ้ำภายใน 7 วัน | ✅ ผ่าน 9/9 |
-| **Risk Engine** | คำนวณสี เขียว / เหลือง / แดง ตามช่วงเวลา 90 วันและ 12 เดือน | ✅ ผ่าน 10/10 |
-| **Normalization & HMAC** | แปลงเลขไทย, รูปแบบ +66, HMAC-SHA256, และการ Mask เบอร์โทร | ✅ ผ่าน 21/21 |
-| **AI Extraction & Regex** | การตัดแยกข้อความออเดอร์ด้วย Gemini AI และ Regex Fallback | ✅ ผ่าน 29/29 |
-| **Edge Functions & Rate Limiting** | ทดสอบ `check-customer`, `report-customer`, `delete-account`, `purge-old-evidence` และ Rate Limit | ✅ ผ่าน 35/35 |
-| **Merchant KYC & Moderation** | การยื่น KYC, แอดมินอนุมัติ/ปฏิเสธร้านค้า, การระงับร้านค้า และ Anti-KYC Bypass | ✅ ผ่าน 25/25 |
-| **Account & Password Recovery** | การลบบัญชีผู้ใช้ถาวร, การกู้คืนรหัสผ่าน 3 ขั้นตอน, Deep Link Handling | ✅ ผ่าน 30/30 |
-| **Flutter UI & Widgets** | CheckPanel, RiskCard, ReportForm, Settings, Localization, AdminDashboard | ✅ ผ่าน 246/246 |
-| **End-to-End Flow** | ตรวจสอบวงจรจริง: สมัครร้านค้า -> KYC -> ตรวจสอบเบอร์ -> ส่งรายงาน -> ตรวจสอบซ้ำ | ✅ ผ่าน 12/12 |
+| Database และ Schema | Constraints, สถานะการยืนยัน, แพลตฟอร์ม, มูลค่าความเสียหาย, Audit log | 12/12 |
+| Security และ RLS | กันไม่ให้แอปเข้าถึงตารางรายงานโดยตรง และกันรายงานซ้ำภายใน 7 วัน | 9/9 |
+| Risk Engine | คำนวณระดับเขียว เหลือง แดง ตามช่วง 90 วันและ 12 เดือน | 10/10 |
+| Normalization และ HMAC | แปลงเลขไทย, รูปแบบ +66, HMAC-SHA256 และการ Mask เบอร์ | 21/21 |
+| AI Extraction และ Regex | แยกข้อความออเดอร์ด้วย Gemini และ Regex fallback | 29/29 |
+| Edge Functions และ Rate Limit | `check-customer`, `report-customer`, `delete-account`, `purge-old-evidence` | 35/35 |
+| Merchant KYC และ Moderation | ยื่น KYC, อนุมัติหรือปฏิเสธร้านค้า, ระงับร้านค้า, Anti-KYC Bypass | 25/25 |
+| บัญชีและการกู้คืนรหัสผ่าน | ลบบัญชีถาวร, กู้คืนรหัสผ่าน 3 ขั้นตอน, Deep link | 30/30 |
+| Flutter UI และ Widgets | CheckPanel, RiskCard, ReportForm, Settings, Localization, AdminDashboard | 246/246 |
+| End-to-End | สมัครร้านค้า, KYC, ตรวจเบอร์, ส่งรายงาน และตรวจซ้ำ | 12/12 |
+
+`flutter analyze` ไม่พบปัญหา รายละเอียดทั้งหมดอยู่ใน [docs/TEST_REPORT.md](docs/TEST_REPORT.md)
 
 ---
 
-## 📱 ความพร้อมสำหรับการปล่อยขึ้น Store (App Store & Google Play Readiness)
+## ความพร้อมสำหรับการเผยแพร่บน Store
 
-| รายการความพร้อม | มาตรฐานที่รองรับ | รายละเอียดการดำเนินงาน |
+แอปเผยแพร่บน [Google Play](https://play.google.com/store/apps/details?id=com.codcheck.app) แล้ว ภายใต้ Package Name `com.codcheck.app`
+
+| ข้อกำหนด | หัวข้อ | การดำเนินการ |
 | :--- | :--- | :--- |
-| **Apple Guideline 5.1.1(viii)** | Data Minimization | ไม่เก็บเบอร์โทรจริง ไม่เก็บชื่อลูกค้า ใช้ HMAC-SHA256 ด้วย Server Secret Key และ Mask ข้อมูลเสมอ |
-| **Apple Guideline 5.1.1(v)** | Account Deletion | มีปุ่มลบบัญชีถาวรในแอป ทำงานผ่าน Edge Function ลบข้อมูลส่วนตัวและ Soft Delete ให้สถิติรวมยังถูกต้อง |
-| **Apple Guideline 1.2** | UGC Safety | ร้านค้าต้องผ่าน KYC ก่อนรายงานได้, รายงานต้องผ่านการตรวจจากแอดมิน, มีระบบระงับร้านค้าที่ทำผิดกฎ |
-| **Google Play Target SDK** | Target SDK 36 (Android 16) | ตั้งค่าใน `build.gradle.kts` ผ่านเกณฑ์บังคับของ Google Play ในปี 2026 เรียบร้อย |
-| **Google Play Data Safety** | Data Safety Section | จัดทำเอกสารสรุปประเภทข้อมูลและการเข้ารหัสใน [docs/STORE_PRIVACY_DATA_SAFETY.md](docs/STORE_PRIVACY_DATA_SAFETY.md) |
-| **Reviewer Credentials** | Demo Accounts | สคริปต์ `seed_reviewer_accounts.ts` จัดเตรียมบัญชีพร้อมทดสอบสำหรับทีมงาน Review |
-| **Offline Performance** | Offline Font Bundling | ฝังฟอนต์ `Prompt` ในตัวแอป ใช้งานได้แม้อยู่ในพื้นที่สัญญาณอินเทอร์เน็ตจำกัด |
+| Apple Guideline 5.1.1(viii) | Data Minimization | ไม่เก็บเบอร์โทรจริงและชื่อลูกค้า ใช้ HMAC-SHA256 ด้วย Secret Key ฝั่งเซิร์ฟเวอร์ และแสดงเบอร์แบบ Mask เสมอ |
+| Apple Guideline 5.1.1(v) | Account Deletion | ลบบัญชีถาวรได้ในแอปผ่าน Edge Function โดยข้อมูลสถิติรวมยังถูกต้อง |
+| Apple Guideline 1.2 | User-Generated Content | ร้านค้าต้องผ่าน KYC, รายงานต้องผ่านการตรวจของแอดมิน และระงับร้านที่ทำผิดได้ |
+| Google Play Target API | Target SDK 36 (Android 16) | ตั้งค่าไว้ใน `app/android/app/build.gradle.kts` |
+| Google Play Data Safety | Data Safety Section | สรุปประเภทข้อมูลและการเข้ารหัสไว้ใน [docs/STORE_PRIVACY_DATA_SAFETY.md](docs/STORE_PRIVACY_DATA_SAFETY.md) |
+| Reviewer Access | Demo Accounts | `scripts/seed_reviewer_accounts.ts` สร้างบัญชีพร้อมทดสอบสำหรับทีม Review |
 
 ---
 
-## 🚢 การ Deploy ขึ้น GitHub Pages
-
-โปรเจกต์นี้มาพร้อมสคริปต์ PowerShell สำหรับคอมไพล์ Flutter Web และ Deploy ขึ้น GitHub Pages โดยอัตโนมัติ:
+## Deploy เว็บขึ้น GitHub Pages
 
 ```powershell
 ./scripts/deploy_web.ps1
 ```
 
-สคริปต์จะดำเนินการ:
-1. Build Flutter Web ด้วย Flag `--base-href "/low-code/"` พร้อมโหลดค่าคอนฟิกจาก `.env.flutter`
-2. อัปเดตและพุชไฟล์ Static ไปยัง Branch `gh-pages` บน GitHub
-3. ใช้งานเว็บแอปได้ทันทีที่ [https://3towson.github.io/low-code/](https://3towson.github.io/low-code/)
+สคริปต์จะ
+
+1. Build Flutter Web ด้วย `--base-href "/low-code/"` และโหลดค่าจาก `.env.flutter`
+2. Push ไฟล์ที่ build แล้วไปยัง branch `gh-pages`
+3. เว็บพร้อมใช้งานที่ [3towson.github.io/low-code](https://3towson.github.io/low-code/)
 
 ---
 
-## 📄 ใบอนุญาต (License)
+## เอกสารเพิ่มเติม
 
-โปรเจกต์นี้เผยแพร่ภายใต้ลิขสิทธิ์ [MIT License](LICENSE) สามารถนำไปศึกษา พัฒนาต่อยอด หรือประยุกต์ใช้งานได้อย่างเสรี
+| เอกสาร | เนื้อหา |
+| :--- | :--- |
+| [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) | ขอบเขตและข้อกำหนดทางเทคนิคของระบบ |
+| [TEST_REPORT.md](docs/TEST_REPORT.md) | ผลการทดสอบทั้งหมดโดยละเอียด |
+| [STORE_BUILD_GUIDE.md](docs/STORE_BUILD_GUIDE.md) | ขั้นตอน build AAB และ IPA สำหรับ Store |
+| [STORE_PRIVACY_DATA_SAFETY.md](docs/STORE_PRIVACY_DATA_SAFETY.md) | ข้อมูลสำหรับแบบฟอร์ม Data Safety และ Privacy |
+| [GOOGLE_PLAY_REVIEW_NOTES.md](docs/GOOGLE_PLAY_REVIEW_NOTES.md) | ข้อมูลชี้แจงสำหรับทีม Google Play Review |
+| [APPLE_REVIEW_NOTES.md](docs/APPLE_REVIEW_NOTES.md) | ข้อมูลชี้แจงสำหรับทีม Apple Review |
+
+---
+
+## ติดต่อ
+
+- อีเมลฝ่ายสนับสนุน: [codriskshield.support@gmail.com](mailto:codriskshield.support@gmail.com)
+- ยื่นคัดค้านหรือขอลบข้อมูล: [Public Dispute Portal](https://3towson.github.io/low-code/dispute.html)
+- [นโยบายความเป็นส่วนตัว](https://3towson.github.io/low-code/privacy-policy.html) และ [ข้อกำหนดการใช้งาน](https://3towson.github.io/low-code/terms.html)
+
+---
+
+## สัญญาอนุญาต
+
+เผยแพร่ภายใต้ [MIT License](LICENSE)
